@@ -1,4 +1,4 @@
-# Felloh::Client
+# Felloh Pearl SDK
 
 [![CI](https://github.com/felloh-org/pearl-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/felloh-org/pearl-sdk/actions/workflows/ci.yml)
 
