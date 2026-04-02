@@ -1,7 +1,6 @@
 # Felloh::Client
 
 [![CI](https://github.com/felloh-org/pearl-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/felloh-org/pearl-sdk/actions/workflows/ci.yml)
-[![CPAN](https://img.shields.io/cpan/v/Felloh-Client)](https://metacpan.org/pod/Felloh::Client)
 
 Official Perl SDK for the [Felloh](https://www.felloh.com) payments API.
 
@@ -10,7 +9,7 @@ Official Perl SDK for the [Felloh](https://www.felloh.com) payments API.
 ## Installation
 
 ```sh
-cpanm Felloh::Client
+cpanm git://github.com/felloh-org/pearl-sdk.git
 ```
 
 Requires Perl 5.20 or later.

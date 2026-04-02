@@ -1,4 +1,4 @@
-name: Release to CPAN
+name: Release
 
 on:
   push:
@@ -6,8 +6,8 @@ on:
       - 'v*'
 
 jobs:
-  publish:
-    name: Publish to CPAN
+  release:
+    name: Create GitHub Release
     runs-on: ubuntu-latest
 
     steps:
@@ -30,10 +30,8 @@ jobs:
           make manifest
           make dist
 
-      - name: Upload to CPAN
-        env:
-          CPAN_USERNAME: ${{ secrets.CPAN_USERNAME }}
-          CPAN_PASSWORD: ${{ secrets.CPAN_PASSWORD }}
-        run: |
-          cpanm CPAN::Uploader
-          cpan-upload -u "$CPAN_USERNAME" -p "$CPAN_PASSWORD" Felloh-Client-*.tar.gz
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: Felloh-Client-*.tar.gz
