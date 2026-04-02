@@ -1,0 +1,39 @@
+name: Release to CPAN
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    name: Publish to CPAN
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.38'
+
+      - name: Install dependencies
+        run: cpanm --installdeps --notest .
+
+      - name: Run tests
+        run: prove -l t/unit/ t/resources/
+
+      - name: Build distribution
+        run: |
+          perl Makefile.PL
+          make
+          make manifest
+          make dist
+
+      - name: Upload to CPAN
+        env:
+          CPAN_USERNAME: ${{ secrets.CPAN_USERNAME }}
+          CPAN_PASSWORD: ${{ secrets.CPAN_PASSWORD }}
+        run: |
+          cpanm CPAN::Uploader
+          cpan-upload -u "$CPAN_USERNAME" -p "$CPAN_PASSWORD" Felloh-Client-*.tar.gz

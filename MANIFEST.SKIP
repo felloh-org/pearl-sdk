@@ -1,0 +1,13 @@
+^\.git/
+^\.github/
+\.gitignore$
+^blib/
+^Makefile$
+^Makefile\.old$
+^MYMETA\.
+^pm_to_blib$
+^MANIFEST\.bak$
+\.tar\.gz$
+^\.build/
+^_build/
+^node_modules/

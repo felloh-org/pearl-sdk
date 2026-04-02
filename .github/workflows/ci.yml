@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        perl-version: ['5.20', '5.26', '5.32', '5.38']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: ${{ matrix.perl-version }}
+
+      - name: Install dependencies
+        run: cpanm --installdeps --notest .
+
+      - name: Run unit tests
+        run: prove -l t/unit/ t/resources/
+
+      - name: Run integration tests
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          FELLOH_PUBLIC_KEY: ${{ secrets.FELLOH_PUBLIC_KEY }}
+          FELLOH_PRIVATE_KEY: ${{ secrets.FELLOH_PRIVATE_KEY }}
+          FELLOH_BASE_URL: https://sandbox.felloh.com
+        run: prove -l t/integration/
